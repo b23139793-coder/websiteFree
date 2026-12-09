@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/dm", "destination": "/api/dm.py" }
+  ]
+}
