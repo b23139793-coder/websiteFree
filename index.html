@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — witersa / l3aqul</title>
+  <style>
+    :root {
+      --bg-dark: #07080f;
+      --card-bg: rgba(15, 18, 32, 0.74);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text-main: #f5f7ff;
+      --text-muted: #9aa3c7;
+      --accent-1: #00f0ff;
+      --accent-2: #a855f7;
+      --accent-3: #ff7a18;
+      --rgb-grad: linear-gradient(120deg, #00f0ff, #a855f7, #ff7a18, #ffffff, #00f0ff);
+    }
+
+    body.theme-cyan-purple {
+      --accent-1: #00f0ff;
+      --accent-2: #a855f7;
+      --accent-3: #38bdf8;
+      --rgb-grad: linear-gradient(120deg, #00f0ff, #7c3aed, #e879f9, #00f0ff);
+    }
+
+    body.theme-orange-fire {
+      --accent-1: #ff7a18;
+      --accent-2: #ff2a85;
+      --accent-3: #ffd166;
+      --rgb-grad: linear-gradient(120deg, #ff7a18, #ff2a85, #ffd166, #ff7a18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 14px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 10s ease-in-out infinite alternate;
+    }
+
+    .orb-1 { width: 340px; height: 340px; background: var(--accent-1); top: -80px; left: -80px; }
+    .orb-2 { width: 360px; height: 360px; background: var(--accent-2); bottom: -90px; right: -70px; animation-delay: -4s; }
+    .orb-3 { width: 240px; height: 240px; background: var(--accent-3); top: 55%; left: 55%; opacity: 0.2; animation-delay: -2s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -24px) scale(1.12); }
+    }
+
+    .wrapper { position: relative; z-index: 1; width: 100%; max-width: 740px; }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.82rem;
+      color: var(--text-main);
+      backdrop-filter: blur(12px);
+    }
+
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e; box-shadow: 0 0 10px #22c55e;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .theme-switch {
+      display: flex; gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+    }
+
+    .theme-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .theme-btn.active, .theme-btn:hover {
+      color: #07080f;
+      background: var(--rgb-grad);
+      background-size: 200% 200%;
+    }
+
+    .rgb-frame {
+      position: relative; border-radius: 26px; padding: 2px;
+      background: var(--rgb-grad); background-size: 300% 300%;
+      animation: rgbBorder 6s linear infinite;
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.16), 0 0 48px rgba(168, 85, 247, 0.14);
+    }
+
+    @keyframes rgbBorder {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border-radius: 24px; padding: 28px 24px;
+    }
+
+    .profile-header { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+
+    .avatar-ring {
+      width: 96px; height: 96px; border-radius: 50%; padding: 3px;
+      background: var(--rgb-grad); background-size: 250% 250%;
+      animation: rgbBorder 5s linear infinite; flex-shrink: 0;
+    }
+
+    .avatar-ring img {
+      width: 100%; height: 100%; border-radius: 50%;
+      object-fit: cover; display: block; background: #121526;
+    }
+
+    .identity { flex: 1; min-width: 220px; }
+    .name-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+    h1 {
+      font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em;
+      background: var(--rgb-grad); background-size: 250% 250%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: rgbBorder 6s linear infinite;
+    }
+
+    .badge {
+      font-size: 0.75rem; font-weight: 700; padding: 3px 10px;
+      border-radius: 999px; border: 1px solid rgba(0, 240, 255, 0.35);
+      background: rgba(0, 240, 255, 0.1); color: var(--accent-1);
+    }
+
+    .handle { color: var(--text-muted); font-size: 0.92rem; margin-top: 3px; }
+    .bio { margin-top: 10px; color: #dce2ff; line-height: 1.55; font-size: 0.96rem; }
+
+    .cta-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px; margin-top: 20px;
+    }
+
+    .btn-discord-join {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 16px; border-radius: 15px; text-decoration: none;
+      font-weight: 800; font-size: 0.92rem; color: #ffffff;
+      background: linear-gradient(135deg, #5865f2, #7c3aed);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 8px 22px rgba(88, 101, 242, 0.32);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-discord-join:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+    .btn-bot-add {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 16px; border-radius: 15px; text-decoration: none;
+      font-weight: 800; font-size: 0.92rem; color: #07080f;
+      background: var(--rgb-grad); background-size: 220% 220%;
+      animation: rgbBorder 5s linear infinite;
+      box-shadow: 0 8px 24px rgba(0, 240, 255, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-bot-add:hover { transform: translateY(-2px); }
+
+    .bot-box {
+      margin-top: 14px; padding: 14px 16px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .bot-box-top {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px;
+      font-size: 0.82rem; color: var(--text-muted);
+    }
+
+    .bot-msg-preview {
+      font-size: 0.84rem; color: #e8ecff;
+      background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px; padding: 9px 11px; word-break: break-word;
+    }
+
+    .bot-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .ch-input {
+      flex: 1; min-width: 180px; padding: 9px 12px; border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(8, 10, 20, 0.85);
+      color: #fff; font-size: 0.85rem; outline: none;
+    }
+
+    .ch-input:focus { border-color: var(--accent-1); }
+
+    .btn-send-msg {
+      padding: 9px 14px; border-radius: 11px; border: 1px solid var(--accent-1);
+      background: rgba(0, 240, 255, 0.14); color: #fff;
+      font-weight: 700; font-size: 0.84rem; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-send-msg:hover { background: var(--accent-1); color: #07080f; }
+
+    .btn-copy-msg {
+      padding: 9px 12px; border-radius: 11px; border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06); color: #fff;
+      font-weight: 600; font-size: 0.82rem; cursor: pointer;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+    .tag {
+      padding: 6px 12px; border-radius: 10px; font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--card-border);
+      color: #e4e8ff; transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tag:hover { transform: translateY(-2px); border-color: var(--accent-1); }
+
+    .section-title {
+      font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--text-muted); margin: 22px 0 12px; font-weight: 700;
+    }
+
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+
+    .link-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 15px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--text-main); text-decoration: none;
+      transition: all 0.22s ease; cursor: pointer;
+    }
+
+    .link-item:hover {
+      background: rgba(255, 255, 255, 0.09); border-color: var(--accent-2);
+      transform: translateY(-2px);
+    }
+
+    .link-left { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+    .link-name { font-weight: 700; font-size: 0.92rem; }
+    .link-sub { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .copy-chip {
+      font-size: 0.74rem; padding: 4px 9px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08); color: #fff;
+      border: none; cursor: pointer; flex-shrink: 0; margin-left: 8px;
+    }
+
+    .copy-chip:hover { background: var(--accent-1); color: #07080f; font-weight: 700; }
+
+    .music-box {
+      margin-top: 20px; padding: 14px 16px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+
+    .music-info { display: flex; flex-direction: column; gap: 2px; }
+    .music-title { font-size: 0.9rem; font-weight: 700; }
+    .music-artist { font-size: 0.78rem; color: var(--text-muted); }
+
+    .play-btn {
+      border: none; border-radius: 12px; padding: 9px 16px;
+      font-weight: 700; font-size: 0.84rem; cursor: pointer;
+      color: #07080f; background: var(--rgb-grad); background-size: 200% 200%;
+    }
+
+    .toast {
+      position: fixed; bottom: 22px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(12, 16, 30, 0.95); color: #fff;
+      border: 1px solid var(--accent-1); padding: 9px 18px;
+      border-radius: 999px; font-size: 0.84rem; opacity: 0;
+      pointer-events: none; transition: all 0.25s ease; z-index: 50;
+      max-width: 92vw; text-align: center;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 520px) {
+      .card { padding: 20px 15px; }
+      h1 { font-size: 1.48rem; }
+    }
+  </style>
+</head>
+<body class="theme-rgb">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="wrapper">
+    <div class="top-bar">
+      <div class="status-pill">
+        <span class="dot"></span>
+        <span id="statusText">Online • Coding &amp; Audio Lab</span>
+      </div>
+      <div class="theme-switch" role="group" aria-label="Đổi màu viền">
+        <button class="theme-btn active" data-theme="theme-rgb">RGB</button>
+        <button class="theme-btn" data-theme="theme-cyan-purple">Cyan/Purple</button>
+        <button class="theme-btn" data-theme="theme-orange-fire">Orange</button>
+      </div>
+    </div>
+
+    <div class="rgb-frame">
+      <main class="card">
+        <header class="profile-header">
+          <div class="avatar-ring">
+            <img
+              id="avatarImg"
+              src="https://api.dicebear.com/9.x/bottts-neutral/svg?seed=witersa&backgroundColor=0f1220"
+              alt="Avatar"
+            />
+          </div>
+          <div class="identity">
+            <div class="name-row">
+              <h1 id="displayName">witersa</h1>
+              <span class="badge" id="badgeText">DEV &amp; CREATOR</span>
+            </div>
+            <div class="handle" id="handleText">@l3aqul • l3 • youngz</div>
+            <p class="bio" id="bioText">
+              Xây script tự động hóa, bot Discord, audio DSP &amp; web game single-file.
+              Giao diện kính mờ, viền RGB chuyển sắc chạy mượt trên PC và điện thoại.
+            </p>
+          </div>
+        </header>
+
+        <div class="cta-row">
+          <a
+            id="joinDiscordBtn"
+            class="btn-discord-join"
+            href="https://discord.gg/SdC53Hx3q7"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Tham gia nhóm Discord</span>
+          </a>
+
+          <a
+            id="addBotBtn"
+            class="btn-bot-add"
+            href="https://discord.com/oauth2/authorize?client_id=1578382460448673913&scope=bot"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Thêm bot vào acc</span>
+          </a>
+        </div>
+
+        <div class="bot-box">
+          <div class="bot-box-top">
+            <span><strong>Bot Auto-DM</strong> (Client ID: <code>1578382460448673913</code>)</span>
+            <span id="botSendStatus">Sẵn sàng nhắn DM</span>
+          </div>
+          <div class="bot-msg-preview" id="botWelcomePreview">
+            # *** ___ &lt;a:emoji_43:1579829611540512848&gt; chào mày đến với thế giới của bố nha &lt;a:cross:1579827056513122304&gt; ___ ***
+          </div>
+          <div class="bot-controls">
+            <input
+              id="targetUserInput"
+              class="ch-input"
+              type="text"
+              inputmode="numeric"
+              placeholder="Nhập User ID người nhận DM riêng..."
+            />
+            <button id="sendBotDmBtn" type="button" class="btn-send-msg">Bot tự nhắn DM</button>
+            <button id="copyBotMsgBtn" type="button" class="btn-copy-msg">Copy câu</button>
+          </div>
+        </div>
+
+        <div class="tags" id="tagsList"></div>
+
+        <h2 class="section-title">Liên kết &amp; Liên hệ</h2>
+        <section class="links-grid" id="linksGrid"></section>
+
+        <div class="music-box">
+          <div class="music-info">
+            <span class="music-title" id="trackTitle">Midnight Neon Pulse</span>
+            <span class="music-artist" id="trackArtist">Built-in Web Audio Synth (không cần file ngoài)</span>
+          </div>
+          <button class="play-btn" id="toggleAudioBtn">▶ Bật nhạc</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Đã sao chép!</div>
+
+  <script>
+    const BOT_CONFIG = {
+      inviteUrl: "https://discord.com/oauth2/authorize?client_id=1578382460448673913&scope=bot",
+      groupInviteUrl: "https://discord.gg/SdC53Hx3q7",
+      welcomeMessage: "# *** ___ <a:emoji_43:1579829611540512848> chào mày đến với thế giới của bố nha <a:cross:1579827056513122304> ___ ***"
+    };
+
+    const PROFILE_DATA = {
+      name: "witersa",
+      badge: "BUILDER & CREATOR",
+      handle: "@l3aqul • l3 • youngz",
+      status: "Online • Building Tools & Games",
+      bio: "Thích làm bot, script tự động hóa, tinh chỉnh âm thanh real-time và prototype web game gọn nhẹ chạy trực tiếp trên trình duyệt hoặc điện thoại.",
+      avatar: "https://api.dicebear.com/9.x/bottts-neutral/svg?seed=witersa&backgroundColor=0f1220",
+      tags: ["Python / Asyncio", "Discord Bots", "Web Audio / DSP", "HTML5 & Three.js", "Luau UI"],
+      links: [
+        { name: "Nhóm Discord", sub: "discord.gg/SdC53Hx3q7", url: BOT_CONFIG.groupInviteUrl, copyValue: BOT_CONFIG.groupInviteUrl },
+        { name: "Link Add Bot", sub: "client_id=1578382460448673913", url: BOT_CONFIG.inviteUrl, copyValue: BOT_CONFIG.inviteUrl },
+        { name: "GitHub", sub: "github.com/your-username", url: "https://github.com", copyValue: "https://github.com" },
+        { name: "TikTok", sub: "LIVE & Clips", url: "https://tiktok.com", copyValue: "https://tiktok.com" }
+      ],
+      track: {
+        title: "Midnight Neon Pulse",
+        artist: "Built-in Web Audio Synth (không cần file ngoài)",
+        mp3Url: ""
+      }
+    };
+
+    document.getElementById("displayName").textContent = PROFILE_DATA.name;
+    document.getElementById("badgeText").textContent = PROFILE_DATA.badge;
+    document.getElementById("handleText").textContent = PROFILE_DATA.handle;
+    document.getElementById("statusText").textContent = PROFILE_DATA.status;
+    document.getElementById("bioText").textContent = PROFILE_DATA.bio;
+    document.getElementById("avatarImg").src = PROFILE_DATA.avatar;
+    document.getElementById("trackTitle").textContent = PROFILE_DATA.track.title;
+    document.getElementById("trackArtist").textContent = PROFILE_DATA.track.artist;
+    document.getElementById("joinDiscordBtn").href = BOT_CONFIG.groupInviteUrl;
+    document.getElementById("addBotBtn").href = BOT_CONFIG.inviteUrl;
+    document.getElementById("botWelcomePreview").textContent = BOT_CONFIG.welcomeMessage;
+
+    const tagsEl = document.getElementById("tagsList");
+    PROFILE_DATA.tags.forEach((t) => {
+      const span = document.createElement("span");
+      span.className = "tag";
+      span.textContent = t;
+      tagsEl.appendChild(span);
+    });
+
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function copyText(val) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => showToast(`Đã copy: ${val}`)).catch(() => fallbackCopy(val));
+      } else {
+        fallbackCopy(val);
+      }
+    }
+
+    function fallbackCopy(val) {
+      const ta = document.createElement("textarea");
+      ta.value = val;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(`Đã copy: ${val}`);
+    }
+
+    const userInputEl = document.getElementById("targetUserInput");
+    const botSendStatusEl = document.getElementById("botSendStatus");
+
+    async function sendWelcomeDm(userId) {
+      const cleanUserId = String(userId || "").trim();
+      if (!/^\d+$/.test(cleanUserId)) {
+        showToast("Nhập User ID người nhận (chỉ gồm chữ số) trước.");
+        userInputEl.focus();
+        return;
+      }
+
+      botSendStatusEl.textContent = "Đang gửi DM...";
+      try {
+        const res = await fetch("/api/dm", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_id: cleanUserId })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          botSendStatusEl.textContent = `Đã gửi DM tới ${cleanUserId}`;
+          showToast(data.message || "Bot đã nhắn DM riêng thành công!");
+        } else {
+          botSendStatusEl.textContent = "Gửi DM thất bại";
+          showToast(data.message || "Không gửi được DM.");
+        }
+      } catch (err) {
+        botSendStatusEl.textContent = "Lỗi kết nối /api/dm";
+        showToast("Không gọi được /api/dm (hãy deploy lên Vercel để chạy backend).");
+      }
+    }
+
+    document.getElementById("sendBotDmBtn").addEventListener("click", () => {
+      sendWelcomeDm(userInputEl.value);
+    });
+
+    document.getElementById("copyBotMsgBtn").addEventListener("click", () => {
+      copyText(BOT_CONFIG.welcomeMessage);
+    });
+
+    const linksGrid = document.getElementById("linksGrid");
+    PROFILE_DATA.links.forEach((item) => {
+      const a = document.createElement("a");
+      a.className = "link-item";
+      a.href = item.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+
+      const left = document.createElement("div");
+      left.className = "link-left";
+      left.innerHTML = `<span class="link-name">${item.name}</span><span class="link-sub">${item.sub}</span>`;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-chip";
+      btn.textContent = "Copy";
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        copyText(item.copyValue || item.url);
+      });
+
+      a.appendChild(left);
+      a.appendChild(btn);
+      linksGrid.appendChild(a);
+    });
+
+    document.querySelectorAll(".theme-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".theme-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.body.className = btn.dataset.theme;
+      });
+    });
+
+    const toggleAudioBtn = document.getElementById("toggleAudioBtn");
+    let isPlaying = false;
+    let htmlAudio = null;
+    let audioCtx = null;
+    let padInterval = null;
+
+    function playSynthNote(freq) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.35);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.4);
+    }
+
+    toggleAudioBtn.addEventListener("click", async () => {
+      if (!isPlaying) {
+        if (PROFILE_DATA.track.mp3Url) {
+          if (!htmlAudio) {
+            htmlAudio = new Audio(PROFILE_DATA.track.mp3Url);
+            htmlAudio.loop = true;
+            htmlAudio.volume = 0.5;
+          }
+          await htmlAudio.play();
+        } else {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === "suspended") await audioCtx.resume();
+          const notes = [220, 261.63, 329.63, 392.0, 329.63, 261.63];
+          let idx = 0;
+          playSynthNote(notes[0]);
+          padInterval = setInterval(() => {
+            idx = (idx + 1) % notes.length;
+            playSynthNote(notes[idx]);
+          }, 950);
+        }
+        isPlaying = true;
+        toggleAudioBtn.textContent = "❚❚ Tắt nhạc";
+      } else {
+        if (htmlAudio) htmlAudio.pause();
+        if (padInterval) {
+          clearInterval(padInterval);
+          padInterval = null;
+        }
+        isPlaying = false;
+        toggleAudioBtn.textContent = "▶ Bật nhạc";
+      }
+    });
+  </script>
+</body>
+</html>
